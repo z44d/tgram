@@ -4,6 +4,7 @@ from ._rich_block_anchor import RichBlockAnchor
 from ._rich_block_animation import RichBlockAnimation
 from ._rich_block_audio import RichBlockAudio
 from ._rich_block_block_quotation import RichBlockBlockQuotation
+from ._rich_block_buttons import RichBlockButtons
 from ._rich_block_collage import RichBlockCollage
 from ._rich_block_details import RichBlockDetails
 from ._rich_block_divider import RichBlockDivider
@@ -32,6 +33,7 @@ RichBlock = _Union[
     "RichBlockAnchor",
     "RichBlockList",
     "RichBlockBlockQuotation",
+    "RichBlockButtons",
     "RichBlockPullQuotation",
     "RichBlockCollage",
     "RichBlockSlideshow",
