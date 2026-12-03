@@ -18,6 +18,11 @@ class InlineKeyboardMarkup(Type_):
     :param row_width: number of :class:`tgram.types.InlineKeyboardButton` objects on each row
     :type row_width: :obj:`int`
 
+    :param force_reply: Optional. Pass True if the reply interface must be shown to the user, as if they had
+        manually selected the bot's message and tapped 'Reply'. The value of the field can't be changed when
+        the inline keyboard is edited.
+    :type force_reply: :obj:`bool`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.InlineKeyboardMarkup`
     """
@@ -25,11 +30,13 @@ class InlineKeyboardMarkup(Type_):
     def __init__(
         self,
         inline_keyboard: list[list["tgram.types.InlineKeyboardButton"]] | None = None,
+        force_reply: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
         super().__init__(me=me, json=json)
         self.inline_keyboard = inline_keyboard
+        self.force_reply = force_reply
 
     @staticmethod
     def _parse(
@@ -45,6 +52,7 @@ class InlineKeyboardMarkup(Type_):
                 ]
                 if d.get("inline_keyboard")
                 else None,
+                force_reply=d.get("force_reply"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None

@@ -43,6 +43,10 @@ class ReplyKeyboardMarkup(Type_):
         Example: A user requests to change the bot's language, bot replies to the request with a keyboard to
         select the new language. Other users in the group don't see the keyboard.
 
+    :param force_reply: Optional. Pass True if the reply interface must be shown to the user, as if they had
+        manually selected the bot's message and tapped 'Reply'.
+    :type force_reply: :obj:`bool`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.ReplyKeyboardMarkup`
     """
@@ -55,6 +59,7 @@ class ReplyKeyboardMarkup(Type_):
         one_time_keyboard: "bool | None" = None,
         input_field_placeholder: "str | None" = None,
         selective: "bool | None" = None,
+        force_reply: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -65,6 +70,7 @@ class ReplyKeyboardMarkup(Type_):
         self.one_time_keyboard = one_time_keyboard
         self.input_field_placeholder = input_field_placeholder
         self.selective = selective
+        self.force_reply = force_reply
 
     @staticmethod
     def _convert(
@@ -84,7 +90,12 @@ class ReplyKeyboardMarkup(Type_):
                 me=me,
                 json=d,
                 keyboard=[
-                    [tgram.types.KeyboardButton._parse(me=me, d=x) for x in i]
+                    [
+                        x
+                        if isinstance(x, str)
+                        else tgram.types.KeyboardButton._parse(me=me, d=x)
+                        for x in i
+                    ]
                     for i in d.get("keyboard")
                 ]
                 if d.get("keyboard")
@@ -94,6 +105,7 @@ class ReplyKeyboardMarkup(Type_):
                 one_time_keyboard=d.get("one_time_keyboard"),
                 input_field_placeholder=d.get("input_field_placeholder"),
                 selective=d.get("selective"),
+                force_reply=d.get("force_reply"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
