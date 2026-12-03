@@ -82,6 +82,7 @@ from ._copy_text_button import CopyTextButton
 from ._dice import Dice
 from ._direct_message_price_changed import DirectMessagePriceChanged
 from ._direct_messages_topic import DirectMessagesTopic
+from ._disabled_button import DisabledButton
 from ._document import Document
 from ._encrypted_credentials import EncryptedCredentials
 from ._encrypted_passport_element import EncryptedPassportElement
@@ -626,6 +627,7 @@ __all__ = [
     "Dice",
     "DirectMessagePriceChanged",
     "DirectMessagesTopic",
+    "DisabledButton",
     "Document",
     "EncryptedCredentials",
     "EncryptedPassportElement",

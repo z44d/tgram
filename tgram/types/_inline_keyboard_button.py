@@ -64,6 +64,9 @@ class InlineKeyboardButton(Type_):
     :param style: Optional. Style of the button. Must be one of “danger”, “success”, or “primary”
     :type style: :obj:`str`
 
+    :param disabled: Optional. If set, then the button is disabled and does nothing
+    :type disabled: :class:`tgram.types.DisabledButton`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.InlineKeyboardButton`
     """
@@ -83,6 +86,7 @@ class InlineKeyboardButton(Type_):
         pay: "bool | None" = None,
         icon_custom_emoji_id: "str | None" = None,
         style: "str | None" = None,
+        disabled: "tgram.types.DisabledButton" = None,
         user_id: "int | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
@@ -100,6 +104,7 @@ class InlineKeyboardButton(Type_):
         self.pay = pay
         self.icon_custom_emoji_id = icon_custom_emoji_id
         self.style = style
+        self.disabled = disabled
 
         self.url = url or (f"tg://user?id={user_id}" if user_id is not None else None)
 
@@ -132,6 +137,7 @@ class InlineKeyboardButton(Type_):
                 pay=d.get("pay"),
                 icon_custom_emoji_id=d.get("icon_custom_emoji_id"),
                 style=d.get("style"),
+                disabled=tgram.types.DisabledButton._parse(me=me, d=d.get("disabled")),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
