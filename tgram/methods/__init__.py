@@ -132,6 +132,7 @@ from .messages.send_photo import SendPhoto
 from .messages.send_poll import SendPoll
 from .messages.send_rich_message import SendRichMessage
 from .messages.send_rich_message_draft import SendRichMessageDraft
+from .messages.send_shared_widget import SendSharedWidget
 from .messages.send_sticker import SendSticker
 from .messages.send_venue import SendVenue
 from .messages.send_video import SendVideo
@@ -340,6 +341,7 @@ class TelegramBotMethods(
     SendRichMessageDraft,
     SendPhoto,
     SendPoll,
+    SendSharedWidget,
     SendSticker,
     SendVenue,
     SendVideo,
