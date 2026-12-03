@@ -299,6 +299,12 @@ class UniqueGiftInfo(Type_):
     :type gift: :class:`tgram.types.UniqueGift`
     :param origin: Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts, “transfer” for gifts transferred from other users or channels, or “resale” for gifts bought from other users
     :type origin: :obj:`str`
+    :param text: Optional. Text of the message that was added to the gift
+    :type text: :obj:`str`
+    :param entities: Optional. Special entities that appear in the text
+    :type entities: :obj:`list` of :class:`tgram.types.MessageEntity`
+    :param is_private: Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
+    :type is_private: :obj:`bool`
     :param owned_gift_id: Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
     :type owned_gift_id: :obj:`str`
     :param transfer_star_count: Optional. Number of Telegram Stars that must be paid to transfer the gift; omitted if the bot cannot transfer the gift
@@ -309,6 +315,9 @@ class UniqueGiftInfo(Type_):
         self,
         gift: "UniqueGift" = None,
         origin: "str | None" = None,
+        text: "str | None" = None,
+        entities: "list[tgram.types.MessageEntity] | None" = None,
+        is_private: "bool | None" = None,
         last_resale_currency: str | None = None,
         last_resale_amount: int | None = None,
         owned_gift_id: "str | None" = None,
@@ -320,6 +329,9 @@ class UniqueGiftInfo(Type_):
         super().__init__(me=me, json=json)
         self.gift = gift
         self.origin = origin
+        self.text = text
+        self.entities = entities
+        self.is_private = is_private
         self.last_resale_currency = last_resale_currency
         self.last_resale_amount = last_resale_amount
         self.owned_gift_id = owned_gift_id
@@ -334,6 +346,14 @@ class UniqueGiftInfo(Type_):
             UniqueGiftInfo(
                 gift=UniqueGift._parse(me, d.get("gift")),
                 origin=d.get("origin"),
+                text=d.get("text"),
+                entities=[
+                    tgram.types.MessageEntity._parse(me, ent)
+                    for ent in d.get("entities", [])
+                ]
+                if d.get("entities")
+                else None,
+                is_private=d.get("is_private"),
                 last_resale_currency=d.get("last_resale_currency"),
                 last_resale_amount=d.get("last_resale_amount"),
                 owned_gift_id=d.get("owned_gift_id"),
