@@ -22,6 +22,7 @@ class PromoteChatMember:
         can_pin_messages: bool | None = None,
         can_manage_topics: bool | None = None,
         can_manage_tags: bool | None = None,
+        can_send_welcome_messages: bool | None = None,
     ) -> bool:
         """
         Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator
@@ -86,6 +87,10 @@ class PromoteChatMember:
         :param can_manage_tags: Pass True if the administrator is allowed to manage profile tags
         :type can_manage_tags: :obj:`bool`
 
+        :param can_send_welcome_messages: Pass True if the administrator can manage chat welcome messages or directly
+            send them in the case of bots
+        :type can_send_welcome_messages: :obj:`bool`
+
         :param can_post_stories: Pass True if the administrator can create the channel's stories
         :type can_post_stories: :obj:`bool`
 
@@ -119,5 +124,6 @@ class PromoteChatMember:
             can_pin_messages=can_pin_messages,
             can_manage_topics=can_manage_topics,
             can_manage_tags=can_manage_tags,
+            can_send_welcome_messages=can_send_welcome_messages,
         )
         return result.get("result", {})

@@ -65,6 +65,10 @@ class ChatMemberAdministrator(Type_):
     :param can_manage_tags: Optional. True, if the administrator is allowed to manage profile tags
     :type can_manage_tags: :obj:`bool`
 
+    :param can_send_welcome_messages: True, if the administrator can manage chat welcome messages or directly
+        send them in the case of bots
+    :type can_send_welcome_messages: :obj:`bool`
+
     :param custom_title: Optional. Custom title for this user
     :type custom_title: :obj:`str`
 
@@ -102,6 +106,7 @@ class ChatMemberAdministrator(Type_):
         can_pin_messages: "bool | None" = None,
         can_manage_topics: "bool | None" = None,
         can_manage_tags: "bool | None" = None,
+        can_send_welcome_messages: "bool | None" = None,
         custom_title: "str | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
@@ -126,6 +131,7 @@ class ChatMemberAdministrator(Type_):
         self.can_pin_messages = can_pin_messages
         self.can_manage_topics = can_manage_topics
         self.can_manage_tags = can_manage_tags
+        self.can_send_welcome_messages = can_send_welcome_messages
         self.custom_title = custom_title
 
     @staticmethod
@@ -155,6 +161,7 @@ class ChatMemberAdministrator(Type_):
                 can_pin_messages=d.get("can_pin_messages"),
                 can_manage_topics=d.get("can_manage_topics"),
                 can_manage_tags=d.get("can_manage_tags"),
+                can_send_welcome_messages=d.get("can_send_welcome_messages"),
                 custom_title=d.get("custom_title"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)

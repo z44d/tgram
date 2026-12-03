@@ -55,6 +55,10 @@ class ChatAdministratorRights(Type_):
     :param can_manage_tags: Optional. True, if the administrator is allowed to manage profile tags
     :type can_manage_tags: :obj:`bool`
 
+    :param can_send_welcome_messages: True, if the administrator can manage chat welcome messages or directly
+        send them in the case of bots
+    :type can_send_welcome_messages: :obj:`bool`
+
     :param can_post_stories: Optional. True, if the administrator can post channel stories
     :type can_post_stories: :obj:`bool`
 
@@ -86,6 +90,7 @@ class ChatAdministratorRights(Type_):
         can_pin_messages: "bool | None" = None,
         can_manage_topics: "bool | None" = None,
         can_manage_tags: "bool | None" = None,
+        can_send_welcome_messages: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -106,6 +111,7 @@ class ChatAdministratorRights(Type_):
         self.can_pin_messages = can_pin_messages
         self.can_manage_topics = can_manage_topics
         self.can_manage_tags = can_manage_tags
+        self.can_send_welcome_messages = can_send_welcome_messages
 
     @staticmethod
     def _parse(
@@ -131,6 +137,7 @@ class ChatAdministratorRights(Type_):
                 can_pin_messages=d.get("can_pin_messages"),
                 can_manage_topics=d.get("can_manage_topics"),
                 can_manage_tags=d.get("can_manage_tags"),
+                can_send_welcome_messages=d.get("can_send_welcome_messages"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
