@@ -12,6 +12,8 @@ class SendMessageDraft:
         text: str | None = None,
         parse_mode: ParseMode = None,
         entities: list[MessageEntity] | None = None,
+        can_stop: bool | None = None,
+        keep_on_stop: bool | None = None,
     ) -> bool:
         """
         Use this method to stream a partial message to a user while the message is being generated.
@@ -42,6 +44,15 @@ class SendMessageDraft:
             specified instead of parse_mode
         :type entities: :obj:`list` of :class:`tgram.types.MessageEntity`
 
+        :param can_stop: Pass True to show the user a button to stop further drafts. The bot will receive an
+            Update "stopped_message_generation" if the user presses the button.
+        :type can_stop: :obj:`bool`
+
+        :param keep_on_stop: Pass True to keep the draft in the chat when the button is pressed. The draft will
+            still disappear after a short time or if the bot sends a message. To fully preserve the partial draft,
+            the bot should send it as a new message.
+        :type keep_on_stop: :obj:`bool`
+
         :return: Returns True on success.
         :rtype: :obj:`bool`
         """
@@ -53,5 +64,7 @@ class SendMessageDraft:
             text=text,
             parse_mode=get_parse_mode(self, parse_mode),
             entities=entities,
+            can_stop=can_stop,
+            keep_on_stop=keep_on_stop,
         )
         return result.get("result", {})

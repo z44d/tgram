@@ -9,6 +9,8 @@ class SendRichMessageDraft:
         draft_id: int,
         rich_message: InputRichMessage,
         message_thread_id: int | None = None,
+        can_stop: bool | None = None,
+        keep_on_stop: bool | None = None,
     ) -> bool:
         """
         Use this method to stream a partial rich message to a user while the message is being generated.
@@ -32,6 +34,15 @@ class SendRichMessageDraft:
         :param message_thread_id: Unique identifier for the target message thread
         :type message_thread_id: :obj:`int`
 
+        :param can_stop: Pass True to show the user a button to stop further drafts. The bot will receive an
+            Update "stopped_message_generation" if the user presses the button.
+        :type can_stop: :obj:`bool`
+
+        :param keep_on_stop: Pass True to keep the draft in the chat when the button is pressed. The draft will
+            still disappear after a short time or if the bot sends a message. To fully preserve the partial draft,
+            the bot should send it as a new message.
+        :type keep_on_stop: :obj:`bool`
+
         :return: Returns True on success.
         :rtype: :obj:`bool`
         """
@@ -41,5 +52,7 @@ class SendRichMessageDraft:
             message_thread_id=message_thread_id,
             draft_id=draft_id,
             rich_message=rich_message,
+            can_stop=can_stop,
+            keep_on_stop=keep_on_stop,
         )
         return result.get("result", {})
