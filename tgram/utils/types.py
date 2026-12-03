@@ -193,6 +193,8 @@ def rich_block_parse(
         if block_type == "block_quotation"
         else tgram.types.RichBlockButtons._parse(me=me, d=d)
         if block_type == "buttons"
+        else tgram.types.RichBlockExpandableBlockQuotation._parse(me=me, d=d)
+        if block_type == "expandable_blockquote"
         else tgram.types.RichBlockPullQuotation._parse(me=me, d=d)
         if block_type == "pull_quotation"
         else tgram.types.RichBlockCollage._parse(me=me, d=d)
@@ -250,6 +252,8 @@ def input_rich_block_parse(
         if block_type == "block_quotation"
         else tgram.types.InputRichBlockButtons._parse(me=me, d=d)
         if block_type == "buttons"
+        else tgram.types.InputRichBlockExpandableBlockQuotation._parse(me=me, d=d)
+        if block_type == "expandable_blockquote"
         else tgram.types.InputRichBlockPullQuotation._parse(me=me, d=d)
         if block_type == "pull_quotation"
         else tgram.types.InputRichBlockCollage._parse(me=me, d=d)

@@ -8,6 +8,9 @@ from ._input_rich_block_buttons import InputRichBlockButtons
 from ._input_rich_block_collage import InputRichBlockCollage
 from ._input_rich_block_details import InputRichBlockDetails
 from ._input_rich_block_divider import InputRichBlockDivider
+from ._input_rich_block_expandable_block_quotation import (
+    InputRichBlockExpandableBlockQuotation,
+)
 from ._input_rich_block_footer import InputRichBlockFooter
 from ._input_rich_block_list import InputRichBlockList
 from ._input_rich_block_map import InputRichBlockMap
@@ -36,6 +39,7 @@ InputRichBlock = _Union[
     "InputRichBlockList",
     "InputRichBlockBlockQuotation",
     "InputRichBlockButtons",
+    "InputRichBlockExpandableBlockQuotation",
     "InputRichBlockPullQuotation",
     "InputRichBlockCollage",
     "InputRichBlockSlideshow",

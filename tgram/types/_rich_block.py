@@ -8,6 +8,7 @@ from ._rich_block_buttons import RichBlockButtons
 from ._rich_block_collage import RichBlockCollage
 from ._rich_block_details import RichBlockDetails
 from ._rich_block_divider import RichBlockDivider
+from ._rich_block_expandable_block_quotation import RichBlockExpandableBlockQuotation
 from ._rich_block_footer import RichBlockFooter
 from ._rich_block_list import RichBlockList
 from ._rich_block_map import RichBlockMap
@@ -34,6 +35,7 @@ RichBlock = _Union[
     "RichBlockList",
     "RichBlockBlockQuotation",
     "RichBlockButtons",
+    "RichBlockExpandableBlockQuotation",
     "RichBlockPullQuotation",
     "RichBlockCollage",
     "RichBlockSlideshow",

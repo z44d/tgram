@@ -164,6 +164,9 @@ from ._input_rich_block_buttons import InputRichBlockButtons
 from ._input_rich_block_collage import InputRichBlockCollage
 from ._input_rich_block_details import InputRichBlockDetails
 from ._input_rich_block_divider import InputRichBlockDivider
+from ._input_rich_block_expandable_block_quotation import (
+    InputRichBlockExpandableBlockQuotation,
+)
 from ._input_rich_block_footer import InputRichBlockFooter
 from ._input_rich_block_list import InputRichBlockList
 from ._input_rich_block_list_item import InputRichBlockListItem
@@ -277,6 +280,7 @@ from ._rich_block_caption import RichBlockCaption
 from ._rich_block_collage import RichBlockCollage
 from ._rich_block_details import RichBlockDetails
 from ._rich_block_divider import RichBlockDivider
+from ._rich_block_expandable_block_quotation import RichBlockExpandableBlockQuotation
 from ._rich_block_footer import RichBlockFooter
 from ._rich_block_list import RichBlockList
 from ._rich_block_list_item import RichBlockListItem
@@ -503,6 +507,7 @@ RichBlock = _Union[
     "RichBlockList",
     "RichBlockBlockQuotation",
     "RichBlockButtons",
+    "RichBlockExpandableBlockQuotation",
     "RichBlockPullQuotation",
     "RichBlockCollage",
     "RichBlockSlideshow",
@@ -720,6 +725,7 @@ __all__ = [
     "InputRichBlockCollage",
     "InputRichBlockDetails",
     "InputRichBlockDivider",
+    "InputRichBlockExpandableBlockQuotation",
     "InputRichBlockFooter",
     "InputRichBlockList",
     "InputRichBlockListItem",
@@ -838,6 +844,7 @@ __all__ = [
     "RichBlockCollage",
     "RichBlockDetails",
     "RichBlockDivider",
+    "RichBlockExpandableBlockQuotation",
     "RichBlockFooter",
     "RichBlockList",
     "RichBlockListItem",
