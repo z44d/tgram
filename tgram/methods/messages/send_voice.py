@@ -2,6 +2,7 @@ from pathlib import Path
 
 import tgram
 from tgram.types import (
+    EphemeralMessageParameters,
     ForceReply,
     InlineKeyboardMarkup,
     Message,
@@ -41,6 +42,7 @@ class SendVoice:
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
         suggested_post_parameters: SuggestedPostParameters = None,
+        ephemeral_message_parameters: EphemeralMessageParameters = None,
     ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
@@ -108,6 +110,9 @@ class SendVoice:
         :param suggested_post_parameters: A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         :type suggested_post_parameters: :class:`tgram.types.SuggestedPostParameters`
 
+        :param ephemeral_message_parameters: A JSON-serialized object containing the parameters of the ephemeral message to send
+        :type ephemeral_message_parameters: :class:`tgram.types.EphemeralMessageParameters`
+
         :return: On success, the sent Message is returned.
         """
 
@@ -133,5 +138,6 @@ class SendVoice:
             allow_paid_broadcast=allow_paid_broadcast,
             direct_messages_topic_id=direct_messages_topic_id,
             suggested_post_parameters=suggested_post_parameters,
+            ephemeral_message_parameters=ephemeral_message_parameters,
         )
         return Message._parse(me=self, d=result.get("result", {}))

@@ -2,6 +2,7 @@ from pathlib import Path
 
 import tgram
 from tgram.types import (
+    EphemeralMessageParameters,
     ForceReply,
     InlineKeyboardMarkup,
     Message,
@@ -42,6 +43,7 @@ class SendAnimation:
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
         suggested_post_parameters: SuggestedPostParameters = None,
+        ephemeral_message_parameters: EphemeralMessageParameters = None,
     ) -> Message:
         """
         Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound).
@@ -131,6 +133,9 @@ class SendAnimation:
         :param suggested_post_parameters: A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
         :type suggested_post_parameters: :class:`tgram.types.SuggestedPostParameters`
 
+        :param ephemeral_message_parameters: A JSON-serialized object containing the parameters of the ephemeral message to send
+        :type ephemeral_message_parameters: :class:`tgram.types.EphemeralMessageParameters`
+
         :return: On success, the sent Message is returned.
         :rtype: :class:`tgram.types.Message`
         """
@@ -162,6 +167,7 @@ class SendAnimation:
             allow_paid_broadcast=allow_paid_broadcast,
             direct_messages_topic_id=direct_messages_topic_id,
             suggested_post_parameters=suggested_post_parameters,
+            ephemeral_message_parameters=ephemeral_message_parameters,
         )
 
         return Message._parse(me=self, d=result.get("result", {}))

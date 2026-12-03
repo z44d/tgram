@@ -86,6 +86,7 @@ from ._disabled_button import DisabledButton
 from ._document import Document
 from ._encrypted_credentials import EncryptedCredentials
 from ._encrypted_passport_element import EncryptedPassportElement
+from ._ephemeral_message_parameters import EphemeralMessageParameters
 from ._external_reply_info import ExternalReplyInfo
 from ._file import File
 from ._force_reply import ForceReply
@@ -645,6 +646,7 @@ __all__ = [
     "Document",
     "EncryptedCredentials",
     "EncryptedPassportElement",
+    "EphemeralMessageParameters",
     "ExternalReplyInfo",
     "File",
     "ForceReply",
