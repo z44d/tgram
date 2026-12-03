@@ -76,6 +76,7 @@ from ._checklist_tasks_done import ChecklistTasksDone
 from ._chosen_inline_result import ChosenInlineResult
 from ._community import Community
 from ._community_chat_added import CommunityChatAdded
+from ._community_chat_joined import CommunityChatJoined
 from ._community_chat_removed import CommunityChatRemoved
 from ._contact import Contact
 from ._copy_text_button import CopyTextButton
@@ -637,6 +638,7 @@ __all__ = [
     "ChosenInlineResult",
     "Community",
     "CommunityChatAdded",
+    "CommunityChatJoined",
     "CommunityChatRemoved",
     "Contact",
     "CopyTextButton",

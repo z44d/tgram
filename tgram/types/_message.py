@@ -297,6 +297,9 @@ class Message(Type_, bound.MessageB):
     :param community_chat_added: Optional. Service message: a chat was added to a community
     :type community_chat_added: :class:`tgram.types.CommunityChatAdded`
 
+    :param community_chat_joined: Optional. Service message: a chat was joined by a user from a community
+    :type community_chat_joined: :class:`tgram.types.CommunityChatJoined`
+
     :param community_chat_removed: Optional. Service message: a chat was removed from a community
     :type community_chat_removed: :class:`tgram.types.CommunityChatRemoved`
 
@@ -492,6 +495,7 @@ class Message(Type_, bound.MessageB):
         receiver_user: "tgram.types.User" = None,
         ephemeral_message_id: "int | None" = None,
         community_chat_added: "tgram.types.CommunityChatAdded" = None,
+        community_chat_joined: "tgram.types.CommunityChatJoined" = None,
         community_chat_removed: "tgram.types.CommunityChatRemoved" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
@@ -614,6 +618,7 @@ class Message(Type_, bound.MessageB):
         self.receiver_user = receiver_user
         self.ephemeral_message_id = ephemeral_message_id
         self.community_chat_added = community_chat_added
+        self.community_chat_joined = community_chat_joined
         self.community_chat_removed = community_chat_removed
 
     @staticmethod
@@ -872,6 +877,9 @@ class Message(Type_, bound.MessageB):
                 ephemeral_message_id=d.get("ephemeral_message_id"),
                 community_chat_added=tgram.types.CommunityChatAdded._parse(
                     me=me, d=d.get("community_chat_added")
+                ),
+                community_chat_joined=tgram.types.CommunityChatJoined._parse(
+                    me=me, d=d.get("community_chat_joined")
                 ),
                 community_chat_removed=tgram.types.CommunityChatRemoved._parse(
                     me=me, d=d.get("community_chat_removed")
