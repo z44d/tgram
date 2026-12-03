@@ -211,6 +211,8 @@ def rich_block_parse(
         if block_type == "animation"
         else tgram.types.RichBlockAudio._parse(me=me, d=d)
         if block_type == "audio"
+        else tgram.types.RichBlockDocument._parse(me=me, d=d)
+        if block_type == "document"
         else tgram.types.RichBlockPhoto._parse(me=me, d=d)
         if block_type == "photo"
         else tgram.types.RichBlockVideo._parse(me=me, d=d)
@@ -270,6 +272,8 @@ def input_rich_block_parse(
         if block_type == "animation"
         else tgram.types.InputRichBlockAudio._parse(me=me, d=d)
         if block_type == "audio"
+        else tgram.types.InputRichBlockDocument._parse(me=me, d=d)
+        if block_type == "document"
         else tgram.types.InputRichBlockPhoto._parse(me=me, d=d)
         if block_type == "photo"
         else tgram.types.InputRichBlockVideo._parse(me=me, d=d)
