@@ -137,6 +137,7 @@ from .messages.send_venue import SendVenue
 from .messages.send_video import SendVideo
 from .messages.send_video_note import SendVideoNote
 from .messages.send_voice import SendVoice
+from .messages.send_widget import SendWidget
 from .messages.set_message_reaction import SetMessageReaction
 from .messages.stop_message_live_location import StopMessageLiveLocation
 from .messages.stop_poll import StopPoll
@@ -344,6 +345,7 @@ class TelegramBotMethods(
     SendVideo,
     SendVideoNote,
     SendVoice,
+    SendWidget,
     SetChatAdministratorCustomTitle,
     SetChatDescription,
     SetChatMenuButton,
