@@ -147,6 +147,8 @@ def rich_text_parse(
         if rich_text_type == "cashtag"
         else tgram.types.RichTextBotCommand._parse(me=me, d=d)
         if rich_text_type == "bot_command"
+        else tgram.types.RichTextButton._parse(me=me, d=d)
+        if rich_text_type == "button"
         else tgram.types.RichTextAnchor._parse(me=me, d=d)
         if rich_text_type == "anchor"
         else tgram.types.RichTextAnchorLink._parse(me=me, d=d)

@@ -292,11 +292,13 @@ from ._rich_block_thinking import RichBlockThinking
 from ._rich_block_video import RichBlockVideo
 from ._rich_block_voice_note import RichBlockVoiceNote
 from ._rich_message import RichMessage
+from ._rich_message_button import RichMessageButton
 from ._rich_text_anchor import RichTextAnchor
 from ._rich_text_anchor_link import RichTextAnchorLink
 from ._rich_text_bank_card_number import RichTextBankCardNumber
 from ._rich_text_bold import RichTextBold
 from ._rich_text_bot_command import RichTextBotCommand
+from ._rich_text_button import RichTextButton
 from ._rich_text_cashtag import RichTextCashtag
 from ._rich_text_code import RichTextCode
 from ._rich_text_custom_emoji import RichTextCustomEmoji
@@ -534,6 +536,7 @@ RichText = _Union[
     "RichTextHashtag",
     "RichTextCashtag",
     "RichTextBotCommand",
+    "RichTextButton",
     "RichTextAnchor",
     "RichTextAnchorLink",
     "RichTextReference",
@@ -847,12 +850,14 @@ __all__ = [
     "RichBlockVideo",
     "RichBlockVoiceNote",
     "RichMessage",
+    "RichMessageButton",
     "RichText",
     "RichTextAnchor",
     "RichTextAnchorLink",
     "RichTextBankCardNumber",
     "RichTextBold",
     "RichTextBotCommand",
+    "RichTextButton",
     "RichTextCashtag",
     "RichTextCode",
     "RichTextCustomEmoji",
