@@ -12,6 +12,7 @@ class InputRichBlockTable(Type_):
         cells: list[list["tgram.types.InputRichBlockTableCell"]] | None = None,
         column_count: "int | None" = None,
         row_count: "int | None" = None,
+        is_compact: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -20,6 +21,7 @@ class InputRichBlockTable(Type_):
         self.cells = cells
         self.column_count = column_count
         self.row_count = row_count
+        self.is_compact = is_compact
 
     @staticmethod
     def _parse(
@@ -38,6 +40,7 @@ class InputRichBlockTable(Type_):
                 else None,
                 column_count=d.get("column_count"),
                 row_count=d.get("row_count"),
+                is_compact=d.get("is_compact"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None

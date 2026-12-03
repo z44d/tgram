@@ -23,6 +23,9 @@ class RichBlockTable(Type_):
     :param row_count: Row count
     :type row_count: :obj:`int`
 
+    :param is_compact: Optional. True, if table cells have smaller indents
+    :type is_compact: :obj:`bool`
+
     :param title: Optional. Title
     :type title: :class:`tgram.types.RichText`
 
@@ -36,6 +39,7 @@ class RichBlockTable(Type_):
         cells: list[list["tgram.types.RichBlockTableCell"]] | None = None,
         column_count: "int | None" = None,
         row_count: "int | None" = None,
+        is_compact: "bool | None" = None,
         title: "tgram.types.RichText" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
@@ -45,6 +49,7 @@ class RichBlockTable(Type_):
         self.cells = cells
         self.column_count = column_count
         self.row_count = row_count
+        self.is_compact = is_compact
         self.title = title
 
     @staticmethod
@@ -64,6 +69,7 @@ class RichBlockTable(Type_):
                 else None,
                 column_count=d.get("column_count"),
                 row_count=d.get("row_count"),
+                is_compact=d.get("is_compact"),
                 title=tgram.utils.rich_text_parse(me, d.get("title"))
                 if d.get("title")
                 else None,
