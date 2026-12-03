@@ -88,6 +88,9 @@ class ExternalReplyInfo(Type_):
     :param venue: Optional. Message is a venue, information about the venue
     :type venue: :class:`Venue`
 
+    :param widget: Optional. Message is a widget, information about the widget
+    :type widget: :class:`tgram.types.Widget`
+
     :return: Instance of the class
     :rtype: :class:`ExternalReplyInfo`
     """
@@ -120,6 +123,7 @@ class ExternalReplyInfo(Type_):
         location: "tgram.types.Location" = None,
         poll: "tgram.types.Poll" = None,
         venue: "tgram.types.Venue" = None,
+        widget: "tgram.types.Widget" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -150,6 +154,7 @@ class ExternalReplyInfo(Type_):
         self.location = location
         self.poll = poll
         self.venue = venue
+        self.widget = widget
 
     @staticmethod
     def _parse(
@@ -193,6 +198,7 @@ class ExternalReplyInfo(Type_):
                 location=tgram.types.Location._parse(me=me, d=d.get("location")),
                 poll=tgram.types.Poll._parse(me=me, d=d.get("poll")),
                 venue=tgram.types.Venue._parse(me=me, d=d.get("venue")),
+                widget=tgram.types.Widget._parse(me=me, d=d.get("widget")),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None

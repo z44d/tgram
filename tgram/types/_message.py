@@ -306,6 +306,9 @@ class Message(Type_, bound.MessageB):
     :param rich_message: Optional. Rich message
     :type rich_message: :class:`tgram.types.RichMessage`
 
+    :param widget: Optional. Message is a widget, information about the widget
+    :type widget: :class:`tgram.types.Widget`
+
     :param forum_topic_created: Optional. Service message: forum topic created
     :type forum_topic_created: :class:`tgram.types.ForumTopicCreated`
 
@@ -492,6 +495,7 @@ class Message(Type_, bound.MessageB):
         poll_option_deleted: "tgram.types.PollOptionDeleted" = None,
         reply_to_poll_option_id: "str | None" = None,
         rich_message: "tgram.types.RichMessage" = None,
+        widget: "tgram.types.Widget" = None,
         receiver_user: "tgram.types.User" = None,
         ephemeral_message_id: "int | None" = None,
         community_chat_added: "tgram.types.CommunityChatAdded" = None,
@@ -615,6 +619,7 @@ class Message(Type_, bound.MessageB):
         self.poll_option_deleted = poll_option_deleted
         self.reply_to_poll_option_id = reply_to_poll_option_id
         self.rich_message = rich_message
+        self.widget = widget
         self.receiver_user = receiver_user
         self.ephemeral_message_id = ephemeral_message_id
         self.community_chat_added = community_chat_added
@@ -873,6 +878,7 @@ class Message(Type_, bound.MessageB):
                 )
                 if d.get("rich_message")
                 else None,
+                widget=tgram.types.Widget._parse(me=me, d=d.get("widget")),
                 receiver_user=tgram.types.User._parse(me=me, d=d.get("receiver_user")),
                 ephemeral_message_id=d.get("ephemeral_message_id"),
                 community_chat_added=tgram.types.CommunityChatAdded._parse(

@@ -399,6 +399,7 @@ from ._voice import Voice
 from ._web_app_data import WebAppData
 from ._web_app_info import WebAppInfo
 from ._webhook_info import WebhookInfo
+from ._widget import Widget
 from ._write_access_allowed import WriteAccessAllowed
 
 InlineQueryResult = _Union[
@@ -965,5 +966,6 @@ __all__ = [
     "WebAppData",
     "WebAppInfo",
     "WebhookInfo",
+    "Widget",
     "WriteAccessAllowed",
 ]
