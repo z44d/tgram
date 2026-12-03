@@ -1,5 +1,6 @@
 import tgram
 from tgram.types import (
+    EphemeralMessageParameters,
     ForceReply,
     InlineKeyboardMarkup,
     InputRichMessage,
@@ -27,6 +28,7 @@ class SendRichMessage:
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters = None,
     ) -> Message:
         """
         Use this method to send a rich message.
@@ -64,6 +66,9 @@ class SendRichMessage:
         :param allow_paid_broadcast: Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message.
         :type allow_paid_broadcast: :obj:`bool`
 
+        :param ephemeral_message_parameters: A JSON-serialized object containing the parameters of the ephemeral message to send
+        :type ephemeral_message_parameters: :class:`tgram.types.EphemeralMessageParameters`
+
         :return: On success, the sent Message is returned.
         :rtype: :class:`tgram.types.Message`
         """
@@ -84,5 +89,6 @@ class SendRichMessage:
             if isinstance(reply_markup, list)
             else reply_markup,
             allow_paid_broadcast=allow_paid_broadcast,
+            ephemeral_message_parameters=ephemeral_message_parameters,
         )
         return Message._parse(me=self, d=result.get("result", {}))
