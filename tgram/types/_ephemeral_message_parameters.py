@@ -17,6 +17,9 @@ class EphemeralMessageParameters(Type_):
     :param callback_query_id: Optional. Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
     :type callback_query_id: :obj:`str`
 
+    :param replace_callback_query_message: Optional. Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage… methods.
+    :type replace_callback_query_message: :obj:`bool`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.EphemeralMessageParameters`
     """
@@ -25,12 +28,14 @@ class EphemeralMessageParameters(Type_):
         self,
         receiver_user_id: "int | None" = None,
         callback_query_id: "str | None" = None,
+        replace_callback_query_message: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
         super().__init__(me=me, json=json)
         self.receiver_user_id = receiver_user_id
         self.callback_query_id = callback_query_id
+        self.replace_callback_query_message = replace_callback_query_message
 
     @staticmethod
     def _parse(
@@ -42,6 +47,7 @@ class EphemeralMessageParameters(Type_):
                 json=d,
                 receiver_user_id=d.get("receiver_user_id"),
                 callback_query_id=d.get("callback_query_id"),
+                replace_callback_query_message=d.get("replace_callback_query_message"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
