@@ -106,6 +106,9 @@ class Update(Type_):
     :param subscription: Optional. A user subscribed to the bot or cancelled their subscription
     :type subscription: :class:`tgram.types.BotSubscriptionUpdated`
 
+    :param stopped_message_generation: Optional. A user stopped message generation
+    :type stopped_message_generation: :class:`tgram.types.MessageGenerationStopped`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.Update`
 
@@ -140,6 +143,7 @@ class Update(Type_):
         removed_chat_boost: "tgram.types.ChatBoostRemoved" = None,
         managed_bot: "tgram.types.ManagedBotUpdated" = None,
         subscription: "tgram.types.BotSubscriptionUpdated" = None,
+        stopped_message_generation: "tgram.types.MessageGenerationStopped" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -171,6 +175,7 @@ class Update(Type_):
         self.removed_chat_boost = removed_chat_boost
         self.managed_bot = managed_bot
         self.subscription = subscription
+        self.stopped_message_generation = stopped_message_generation
 
     @staticmethod
     def _parse(
@@ -252,6 +257,9 @@ class Update(Type_):
                 ),
                 subscription=tgram.types.BotSubscriptionUpdated._parse(
                     me=me, d=d.get("subscription")
+                ),
+                stopped_message_generation=tgram.types.MessageGenerationStopped._parse(
+                    me=me, d=d.get("stopped_message_generation")
                 ),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)

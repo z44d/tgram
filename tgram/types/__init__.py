@@ -218,6 +218,7 @@ from ._menu_button_web_app import MenuButtonWebApp
 from ._message import Message
 from ._message_auto_delete_timer_changed import MessageAutoDeleteTimerChanged
 from ._message_entity import MessageEntity
+from ._message_generation_stopped import MessageGenerationStopped
 from ._message_id import MessageId
 from ._message_origin_channel import MessageOriginChannel
 from ._message_origin_chat import MessageOriginChat
@@ -783,6 +784,7 @@ __all__ = [
     "MessageAutoDeleteTimerChanged",
     "MessageEntity",
     "MessageEntityType",
+    "MessageGenerationStopped",
     "MessageId",
     "MessageOrigin",
     "MessageOriginChannel",
