@@ -357,6 +357,9 @@ class Message(Type_, bound.MessageB):
     :param suggested_post_refunded: Optional. Service message: payment for a suggested post was refunded
     :type suggested_post_refunded: :class:`tgram.types.SuggestedPostRefunded`
 
+    :param ton_wallet_transfer: Optional. Service message: a transfer with a TON wallet
+    :type ton_wallet_transfer: :class:`tgram.types.TonWalletTransfer`
+
     :param video_chat_scheduled: Optional. Service message: video chat scheduled
     :type video_chat_scheduled: :class:`tgram.types.VideoChatScheduled`
 
@@ -484,6 +487,7 @@ class Message(Type_, bound.MessageB):
         suggested_post_declined: "tgram.types.SuggestedPostDeclined" = None,
         suggested_post_paid: "tgram.types.SuggestedPostPaid" = None,
         suggested_post_refunded: "tgram.types.SuggestedPostRefunded" = None,
+        ton_wallet_transfer: "tgram.types.TonWalletTransfer" = None,
         video_chat_scheduled: "tgram.types.VideoChatScheduled" = None,
         video_chat_started: "tgram.types.VideoChatStarted" = None,
         video_chat_ended: "tgram.types.VideoChatEnded" = None,
@@ -608,6 +612,7 @@ class Message(Type_, bound.MessageB):
         self.suggested_post_declined = suggested_post_declined
         self.suggested_post_paid = suggested_post_paid
         self.suggested_post_refunded = suggested_post_refunded
+        self.ton_wallet_transfer = ton_wallet_transfer
         self.video_chat_scheduled = video_chat_scheduled
         self.video_chat_started = video_chat_started
         self.video_chat_ended = video_chat_ended
@@ -844,6 +849,9 @@ class Message(Type_, bound.MessageB):
                 ),
                 suggested_post_refunded=tgram.types.SuggestedPostRefunded._parse(
                     me=me, d=d.get("suggested_post_refunded")
+                ),
+                ton_wallet_transfer=tgram.types.TonWalletTransfer._parse(
+                    me=me, d=d.get("ton_wallet_transfer")
                 ),
                 video_chat_scheduled=tgram.types.VideoChatScheduled._parse(
                     me=me, d=d.get("video_chat_scheduled")

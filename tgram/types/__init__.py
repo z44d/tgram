@@ -371,6 +371,7 @@ from ._ton_nft import TonNft
 from ._ton_nft_attribute import TonNftAttribute
 from ._ton_wallet_card import TonWalletCard
 from ._ton_wallet_card_sticker import TonWalletCardSticker
+from ._ton_wallet_transfer import TonWalletTransfer
 from ._transaction_partner_affiliate_program import TransactionPartnerAffiliateProgram
 from ._transaction_partner_chat import TransactionPartnerChat
 from ._transaction_partner_fragment import TransactionPartnerFragment
@@ -958,6 +959,7 @@ __all__ = [
     "TonNftAttribute",
     "TonWalletCard",
     "TonWalletCardSticker",
+    "TonWalletTransfer",
     "TransactionPartnerAffiliateProgram",
     "TransactionPartnerChat",
     "TransactionPartnerFragment",
