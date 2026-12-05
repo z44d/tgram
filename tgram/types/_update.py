@@ -109,6 +109,10 @@ class Update(Type_):
     :param stopped_message_generation: Optional. A user stopped message generation
     :type stopped_message_generation: :class:`tgram.types.MessageGenerationStopped`
 
+    :param widget_query: Optional. New incoming query from a widget in a message sent by the bot or via the bot
+    :type widget_query: :class:`tgram.types.WidgetQuery`
+
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.Update`
 
@@ -144,6 +148,7 @@ class Update(Type_):
         managed_bot: "tgram.types.ManagedBotUpdated" = None,
         subscription: "tgram.types.BotSubscriptionUpdated" = None,
         stopped_message_generation: "tgram.types.MessageGenerationStopped" = None,
+        widget_query: "tgram.types.WidgetQuery" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -176,6 +181,7 @@ class Update(Type_):
         self.managed_bot = managed_bot
         self.subscription = subscription
         self.stopped_message_generation = stopped_message_generation
+        self.widget_query = widget_query
 
     @staticmethod
     def _parse(
@@ -260,6 +266,9 @@ class Update(Type_):
                 ),
                 stopped_message_generation=tgram.types.MessageGenerationStopped._parse(
                     me=me, d=d.get("stopped_message_generation")
+                ),
+                widget_query=tgram.types.WidgetQuery._parse(
+                    me=me, d=d.get("widget_query")
                 ),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)

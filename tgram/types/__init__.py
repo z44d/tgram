@@ -400,6 +400,7 @@ from ._web_app_data import WebAppData
 from ._web_app_info import WebAppInfo
 from ._webhook_info import WebhookInfo
 from ._widget import Widget
+from ._widget_query import WidgetQuery
 from ._widget_query_type_data import WidgetQueryTypeData
 from ._widget_query_type_sent_transaction import WidgetQueryTypeSentTransaction
 from ._widget_query_type_sign_data import WidgetQueryTypeSignData
@@ -977,6 +978,7 @@ __all__ = [
     "WebAppInfo",
     "WebhookInfo",
     "Widget",
+    "WidgetQuery",
     "WidgetQueryType",
     "WidgetQueryTypeData",
     "WidgetQueryTypeSentTransaction",
