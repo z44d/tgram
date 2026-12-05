@@ -38,7 +38,8 @@ class CopyMessage:
         message_effect_id: str | None = None,
     ) -> MessageId:
         """
-        Use this method to copy messages of any kind.
+        Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages,
+        giveaway winners messages, invoice messages, and widget messages can't be copied.
 
         Telegram documentation: https://core.telegram.org/bots/api#copymessage
 
