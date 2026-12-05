@@ -148,6 +148,7 @@ from .other.answer_inline_query import AnswerInlineQuery
 from .other.answer_pre_checkout_query import AnswerPreCheckoutQuery
 from .other.answer_shipping_query import AnswerShippingQuery
 from .other.answer_web_app_query import AnswerWebAppQuery
+from .other.answer_widget_query import AnswerWidgetQuery
 from .other.create_invoice_link import CreateInvoiceLink
 from .other.get_game_high_scores import GetGameHighScores
 from .other.save_prepared_inline_message import SavePreparedInlineMessage
@@ -221,6 +222,7 @@ class TelegramBotMethods(
     AnswerPreCheckoutQuery,
     AnswerShippingQuery,
     AnswerWebAppQuery,
+    AnswerWidgetQuery,
     ApproveChatJoinRequest,
     ApproveSuggestedPost,
     Ask,
