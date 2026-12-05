@@ -62,8 +62,8 @@ class ChatMemberRestricted(Type_):
     :param can_send_polls: True, if the user is allowed to send polls
     :type can_send_polls: :obj:`bool`
 
-    :param can_send_other_messages: True, if the user is allowed to send animations, games, stickers and use inline
-        bots
+    :param can_send_other_messages: True, if the user is allowed to send animations, games, stickers, widgets and
+        use inline bots
     :type can_send_other_messages: :obj:`bool`
 
     :param can_react_to_messages: True, if the user is allowed to react to messages
