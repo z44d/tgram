@@ -191,10 +191,12 @@ from ._input_rich_block_voice_note import InputRichBlockVoiceNote
 from ._input_rich_message import InputRichMessage
 from ._input_rich_message_content import InputRichMessageContent
 from ._input_rich_message_media import InputRichMessageMedia
+from ._input_shared_widget_message_content import InputSharedWidgetMessageContent
 from ._input_sticker import InputSticker
 from ._input_story_content import InputStoryContentPhoto, InputStoryContentVideo
 from ._input_text_message_content import InputTextMessageContent
 from ._input_venue_message_content import InputVenueMessageContent
+from ._input_widget_message_content import InputWidgetMessageContent
 from ._invoice import Invoice
 from ._keyboard_button import KeyboardButton
 from ._keyboard_button_poll_type import KeyboardButtonPollType
@@ -767,12 +769,14 @@ __all__ = [
     "InputRichMessage",
     "InputRichMessageContent",
     "InputRichMessageMedia",
+    "InputSharedWidgetMessageContent",
     "InputSticker",
     "InputStoryContent",
     "InputStoryContentPhoto",
     "InputStoryContentVideo",
     "InputTextMessageContent",
     "InputVenueMessageContent",
+    "InputWidgetMessageContent",
     "Invoice",
     "KeyboardButton",
     "KeyboardButtonPollType",
