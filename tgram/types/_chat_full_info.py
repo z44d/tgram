@@ -173,6 +173,9 @@ class ChatFullInfo(Type_, bound.ChatB):
     :param community: Optional. Information about the community the chat belongs to, if any
     :type community: :class:`tgram.types.Community`
 
+    :param ton_wallet_card: Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
+    :type ton_wallet_card: :class:`tgram.types.TonWalletCard`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.ChatFullInfo`
     """
@@ -232,6 +235,7 @@ class ChatFullInfo(Type_, bound.ChatB):
         guard_bot: "tgram.types.User" = None,
         unique_gift_colors: "tgram.types.UniqueGiftColors" = None,
         community: "tgram.types.Community" = None,
+        ton_wallet_card: "tgram.types.TonWalletCard" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -291,6 +295,7 @@ class ChatFullInfo(Type_, bound.ChatB):
         self.guard_bot = guard_bot
         self.unique_gift_colors = unique_gift_colors
         self.community = community
+        self.ton_wallet_card = ton_wallet_card
 
     @staticmethod
     def _parse(
@@ -383,6 +388,9 @@ class ChatFullInfo(Type_, bound.ChatB):
                 if d.get("unique_gift_colors")
                 else None,
                 community=tgram.types.Community._parse(me=me, d=d.get("community")),
+                ton_wallet_card=tgram.types.TonWalletCard._parse(
+                    me=me, d=d.get("ton_wallet_card")
+                ),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
