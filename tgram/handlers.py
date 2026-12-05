@@ -29,6 +29,7 @@ class Handlers:
     REMOVED_CHAT_BOOST = "removed_chat_boost"
     STOPPED_MESSAGE_GENERATION = "stopped_message_generation"
     WIDGET_QUERY = "widget_query"
+    SHARED_WIDGET_QUERY = "shared_widget_query"
 
 
 class Handler:

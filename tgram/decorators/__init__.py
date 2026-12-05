@@ -22,6 +22,7 @@ from .on_poll_answer import OnPollAnswer
 from .on_pre_checkout_query import OnPreCheckoutQuery
 from .on_purchased_paid_media import OnPurchasedPaidMedia
 from .on_removed_chat_boost import OnRemovedChatBoost
+from .on_shared_widget_query import OnSharedWidgetQuery
 from .on_shipping_query import OnShippingQuery
 from .on_stopped_message_generation import OnStoppedMessageGeneration
 from .on_widget_query import OnWidgetQuery
@@ -53,6 +54,7 @@ class Decorators(
     OnPurchasedPaidMedia,
     OnRemovedChatBoost,
     OnShippingQuery,
+    OnSharedWidgetQuery,
     OnStoppedMessageGeneration,
     OnWidgetQuery,
     OnException,

@@ -333,6 +333,7 @@ from ._rich_text_url import RichTextUrl
 from ._sent_guest_message import SentGuestMessage
 from ._sent_web_app_message import SentWebAppMessage
 from ._shared_user import SharedUser
+from ._shared_widget_query import SharedWidgetQuery
 from ._shipping_address import ShippingAddress
 from ._shipping_option import ShippingOption
 from ._shipping_query import ShippingQuery
@@ -916,6 +917,7 @@ __all__ = [
     "SentGuestMessage",
     "SentWebAppMessage",
     "SharedUser",
+    "SharedWidgetQuery",
     "ShippingAddress",
     "ShippingOption",
     "ShippingQuery",

@@ -112,6 +112,10 @@ class Update(Type_):
     :param widget_query: Optional. New incoming query from a widget in a message sent by the bot or via the bot
     :type widget_query: :class:`tgram.types.WidgetQuery`
 
+    :param shared_widget_query: Optional. New incoming query from a forwarded message with a shared widget
+        created by the bot
+    :type shared_widget_query: :class:`tgram.types.SharedWidgetQuery`
+
 
     :return: Instance of the class
     :rtype: :class:`tgram.types.Update`
@@ -149,6 +153,7 @@ class Update(Type_):
         subscription: "tgram.types.BotSubscriptionUpdated" = None,
         stopped_message_generation: "tgram.types.MessageGenerationStopped" = None,
         widget_query: "tgram.types.WidgetQuery" = None,
+        shared_widget_query: "tgram.types.SharedWidgetQuery" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -182,6 +187,7 @@ class Update(Type_):
         self.subscription = subscription
         self.stopped_message_generation = stopped_message_generation
         self.widget_query = widget_query
+        self.shared_widget_query = shared_widget_query
 
     @staticmethod
     def _parse(
@@ -269,6 +275,9 @@ class Update(Type_):
                 ),
                 widget_query=tgram.types.WidgetQuery._parse(
                     me=me, d=d.get("widget_query")
+                ),
+                shared_widget_query=tgram.types.SharedWidgetQuery._parse(
+                    me=me, d=d.get("shared_widget_query")
                 ),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
