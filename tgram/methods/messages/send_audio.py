@@ -19,12 +19,12 @@ from tgram.utils import convert_to_inline_keyboard_markup, get_file_path, get_pa
 class SendAudio:
     async def send_audio(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        audio: Path | bytes | str,
+        chat_id: int | str | None = None,
+        audio: Path | bytes | str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         caption: str | None = None,
-        parse_mode: ParseMode = None,
+        parse_mode: ParseMode | None = None,
         caption_entities: list[MessageEntity] | None = None,
         duration: int | None = None,
         performer: str | None = None,
@@ -33,15 +33,15 @@ class SendAudio:
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send audio files, if you want Telegram clients to display them in the music player.
@@ -52,7 +52,7 @@ class SendAudio:
 
         Telegram documentation: https://core.telegram.org/bots/api#sendaudio
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername); required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param audio: Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended),

@@ -15,9 +15,9 @@ from tgram.utils import convert_to_inline_keyboard_markup
 class SendContact:
     async def send_contact(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        phone_number: str,
-        first_name: str,
+        chat_id: int | str | None = None,
+        phone_number: str | None = None,
+        first_name: str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         last_name: str | None = None,
@@ -25,22 +25,22 @@ class SendContact:
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send phone contacts. On success, the sent Message is returned.
 
         Telegram documentation: https://core.telegram.org/bots/api#sendcontact
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel
+        :param chat_id: Unique identifier for the target chat or username of the target channel; required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param phone_number: Contact's phone number

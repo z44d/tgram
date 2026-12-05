@@ -21,25 +21,25 @@ from tgram.utils import (
 class SendMessage:
     async def send_message(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        text: str,
+        chat_id: int | str | None = None,
+        text: str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
-        parse_mode: ParseMode = None,
+        parse_mode: ParseMode | None = None,
         entities: list[MessageEntity] | None = None,
-        link_preview_options: LinkPreviewOptions = None,
+        link_preview_options: LinkPreviewOptions | None = None,
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send text messages.
@@ -50,7 +50,7 @@ class SendMessage:
 
         Telegram documentation: https://core.telegram.org/bots/api#sendmessage
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername); required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param text: Text of the message to be sent

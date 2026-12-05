@@ -19,23 +19,23 @@ from tgram.utils import (
 class SendSticker:
     async def send_sticker(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        sticker: Path | bytes | str,
+        chat_id: int | str | None = None,
+        sticker: Path | bytes | str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         emoji: str | None = None,
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers.
@@ -43,7 +43,7 @@ class SendSticker:
 
         Telegram documentation: https://core.telegram.org/bots/api#sendsticker
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername); required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param sticker: Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL

@@ -16,25 +16,25 @@ from tgram.utils import convert_to_inline_keyboard_markup
 class SendLivePhoto:
     async def send_live_photo(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        live_photo: str,
+        chat_id: int | str | None = None,
+        live_photo: str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         caption: str | None = None,
-        parse_mode: ParseMode = None,
+        parse_mode: ParseMode | None = None,
         caption_entities: list[MessageEntity] | None = None,
         show_caption_above_media: bool | None = None,
         has_spoiler: bool | None = None,
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send a live photo.
@@ -42,7 +42,7 @@ class SendLivePhoto:
 
         Telegram documentation: https://core.telegram.org/bots/api#sendlivephoto
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel
+        :param chat_id: Unique identifier for the target chat or username of the target channel; required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` | :obj:`str`
 
         :param live_photo: Live photo to send. Pass a file_id to send a file that exists on the Telegram servers

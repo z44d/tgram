@@ -17,11 +17,11 @@ from tgram.utils import (
 class SendVenue:
     async def send_venue(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        latitude: float,
-        longitude: float,
-        title: str,
-        address: str,
+        chat_id: int | str | None = None,
+        latitude: float | None = None,
+        longitude: float | None = None,
+        title: str | None = None,
+        address: str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         foursquare_id: str | None = None,
@@ -31,22 +31,22 @@ class SendVenue:
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send information about a venue. On success, the sent Message is returned.
 
         Telegram documentation: https://core.telegram.org/bots/api#sendvenue
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel
+        :param chat_id: Unique identifier for the target chat or username of the target channel; required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param latitude: Latitude of the venue

@@ -23,8 +23,8 @@ from tgram.utils import (
 class SendVideo:
     async def send_video(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        video: Path | bytes | str,
+        chat_id: int | str | None = None,
+        video: Path | bytes | str | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         duration: int | None = None,
@@ -34,7 +34,7 @@ class SendVideo:
         cover: Path | bytes | str | None = None,
         start_timestamp: int | None = None,
         caption: str | None = None,
-        parse_mode: ParseMode = None,
+        parse_mode: ParseMode | None = None,
         caption_entities: list[MessageEntity] | None = None,
         show_caption_above_media: bool | None = None,
         has_spoiler: bool | None = None,
@@ -42,22 +42,22 @@ class SendVideo:
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
         direct_messages_topic_id: int | None = None,
-        suggested_post_parameters: SuggestedPostParameters = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        suggested_post_parameters: SuggestedPostParameters | None = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
 
         Telegram documentation: https://core.telegram.org/bots/api#sendvideo
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername); required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param video: Video to send. You can either pass a file_id as String to resend a video that is already on the Telegram servers, or upload a new video file using multipart/form-data.

@@ -15,27 +15,27 @@ from tgram.utils import convert_to_inline_keyboard_markup
 class SendRichMessage:
     async def send_rich_message(
         self: "tgram.TgBot",
-        chat_id: int | str,
-        rich_message: InputRichMessage,
+        chat_id: int | str | None = None,
+        rich_message: InputRichMessage | None = None,
         business_connection_id: str | None = None,
         message_thread_id: int | None = None,
         disable_notification: bool | None = None,
         protect_content: bool | None = None,
         message_effect_id: str | None = None,
-        reply_parameters: ReplyParameters = None,
+        reply_parameters: ReplyParameters | None = None,
         reply_markup: InlineKeyboardMarkup
         | ReplyKeyboardMarkup
         | ReplyKeyboardRemove
         | ForceReply = None,
         allow_paid_broadcast: bool | None = None,
-        ephemeral_message_parameters: EphemeralMessageParameters = None,
+        ephemeral_message_parameters: EphemeralMessageParameters | None = None,
     ) -> Message:
         """
         Use this method to send a rich message.
 
         Telegram documentation: https://core.telegram.org/bots/api#sendrichmessage
 
-        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername)
+        :param chat_id: Unique identifier for the target chat or username of the target channel (in the format @channelusername); required unless the message is sent as an ephemeral reply to a callback query
         :type chat_id: :obj:`int` or :obj:`str`
 
         :param rich_message: Rich message to send
