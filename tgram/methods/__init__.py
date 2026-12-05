@@ -109,6 +109,7 @@ from .messages.edit_message_media import EditMessageMedia
 from .messages.edit_message_reply_markup import EditMessageReplyMarkup
 from .messages.edit_message_text import EditMessageText
 from .messages.edit_message_widget_data import EditMessageWidgetData
+from .messages.edit_shared_widget_data import EditSharedWidgetData
 from .messages.forward_message import ForwardMessage
 from .messages.forward_messages import ForwardMessages
 from .messages.send_animation import SendAnimation
@@ -274,6 +275,7 @@ class TelegramBotMethods(
     EditMessageText,
     EditMessageWidgetData,
     EditUserStarSubscription,
+    EditSharedWidgetData,
     EditStory,
     ExportChatInviteLink,
     ForwardMessage,
