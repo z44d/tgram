@@ -5,21 +5,21 @@ import tgram
 from .type_ import Type_
 
 
-class StoryAreaPosition(Type_):
+class AreaPosition(Type_):
     """
-    Describes the position of a clickable area within a story.
+    Describes the position of a rectangle area on a story media or a TON wallet card.
 
-    :param x_percentage: The abscissa of the area's center, as a percentage of the media width
+    :param x_percentage: The abscissa of the area's center, as a percentage of the media or the card width
     :type x_percentage: :obj:`float`
-    :param y_percentage: The ordinate of the area's center, as a percentage of the media height
+    :param y_percentage: The ordinate of the area's center, as a percentage of the media or the card height
     :type y_percentage: :obj:`float`
-    :param width_percentage: The width of the area's rectangle, as a percentage of the media width
+    :param width_percentage: The width of the area's rectangle, as a percentage of the media or the card width
     :type width_percentage: :obj:`float`
-    :param height_percentage: The height of the area's rectangle, as a percentage of the media height
+    :param height_percentage: The height of the area's rectangle, as a percentage of the media or the card height
     :type height_percentage: :obj:`float`
     :param rotation_angle: The clockwise rotation angle of the rectangle, in degrees; 0-360
     :type rotation_angle: :obj:`float`
-    :param corner_radius_percentage: The radius of the rectangle corner rounding, as a percentage of the media width
+    :param corner_radius_percentage: The radius of the rectangle corner rounding, as a percentage of the media or the card width
     :type corner_radius_percentage: :obj:`float`
     """
 
@@ -45,9 +45,9 @@ class StoryAreaPosition(Type_):
     @staticmethod
     def _parse(
         me: "tgram.TgBot" = None, d: dict | None = None, force: bool | None = None
-    ) -> Optional["StoryAreaPosition"]:
+    ) -> Optional["AreaPosition"]:
         return (
-            StoryAreaPosition(
+            AreaPosition(
                 x_percentage=d.get("x_percentage"),
                 y_percentage=d.get("y_percentage"),
                 width_percentage=d.get("width_percentage"),
@@ -63,6 +63,10 @@ class StoryAreaPosition(Type_):
                 me._custom_types.get(__class__.__name__),
             )
         )
+
+
+# Backwards-compatible alias: StoryAreaPosition was renamed to AreaPosition in Bot API 10.4
+StoryAreaPosition = AreaPosition
 
 
 class StoryAreaTypeLocation(Type_):
@@ -304,14 +308,14 @@ class StoryArea(Type_):
     Describes a clickable area on a story media.
 
     :param position: Position of the area
-    :type position: :obj:`StoryAreaPosition`
+    :type position: :obj:`AreaPosition`
     :param type: Type of the area
     :type type: :obj:`StoryAreaType`
     """
 
     def __init__(
         self,
-        position: StoryAreaPosition = None,
+        position: AreaPosition = None,
         type: "tgram.types.StoryAreaType" = None,
         me: "tgram.TgBot" = None,
         json: dict | None = None,
@@ -326,7 +330,7 @@ class StoryArea(Type_):
     ) -> Optional["StoryArea"]:
         return (
             StoryArea(
-                position=StoryAreaPosition._parse(me=me, d=d.get("position"))
+                position=AreaPosition._parse(me=me, d=d.get("position"))
                 if d.get("position")
                 else None,
                 type=d.get("type"),

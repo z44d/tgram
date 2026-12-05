@@ -12,7 +12,7 @@ class TonWalletCardSticker(Type_):
     Telegram documentation: https://core.telegram.org/bots/api#tonwalletcardsticker
 
     :param position: Position of the sticker on the card
-    :type position: :class:`tgram.types.StoryAreaPosition`
+    :type position: :class:`tgram.types.AreaPosition`
 
     :param nft: The NFT shown as the sticker
     :type nft: :class:`tgram.types.TonNft`
@@ -23,7 +23,7 @@ class TonWalletCardSticker(Type_):
 
     def __init__(
         self,
-        position: "tgram.types.StoryAreaPosition" = None,
+        position: "tgram.types.AreaPosition" = None,
         nft: "tgram.types.TonNft" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
@@ -40,9 +40,7 @@ class TonWalletCardSticker(Type_):
             TonWalletCardSticker(
                 me=me,
                 json=d,
-                position=tgram.types.StoryAreaPosition._parse(
-                    me=me, d=d.get("position")
-                ),
+                position=tgram.types.AreaPosition._parse(me=me, d=d.get("position")),
                 nft=tgram.types.TonNft._parse(me=me, d=d.get("nft")),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)

@@ -346,6 +346,7 @@ from ._sticker import Sticker
 from ._sticker_set import StickerSet
 from ._story import Story
 from ._story_area import (
+    AreaPosition,
     StoryArea,
     StoryAreaPosition,
     StoryAreaTypeLink,
@@ -589,6 +590,7 @@ __all__ = [
     "AcceptedGiftTypes",
     "AffiliateInfo",
     "Animation",
+    "AreaPosition",
     "Audio",
     "BackgroundFill",
     "BackgroundFillFreeformGradient",
