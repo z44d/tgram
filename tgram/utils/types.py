@@ -27,6 +27,23 @@ def message_origin_parse(
     )
 
 
+def widget_query_type_parse(
+    d: dict | None = None, me: Optional["tgram.TgBot"] = None
+) -> Optional["tgram.types.WidgetQueryType"]:
+    if d is None:
+        return None
+
+    query_type = d.get("type")
+
+    return (
+        tgram.types.WidgetQueryTypeData._parse(me=me, d=d)
+        if query_type == "data"
+        else tgram.types.WidgetQueryTypeSignData._parse(me=me, d=d)
+        if query_type == "sign_data"
+        else tgram.types.WidgetQueryTypeSentTransaction._parse(me=me, d=d)
+    )
+
+
 def convert_input_media(
     x: list[
         Union[

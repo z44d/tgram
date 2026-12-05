@@ -17,6 +17,7 @@ from .types import (
     reaction_type_parse,
     rich_block_parse,
     rich_text_parse,
+    widget_query_type_parse,
 )
 
 API_URL = "https://api.telegram.org/"
@@ -49,4 +50,5 @@ __all__ = [
     "reaction_type_parse",
     "rich_block_parse",
     "rich_text_parse",
+    "widget_query_type_parse",
 ]

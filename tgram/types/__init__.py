@@ -400,6 +400,10 @@ from ._web_app_data import WebAppData
 from ._web_app_info import WebAppInfo
 from ._webhook_info import WebhookInfo
 from ._widget import Widget
+from ._widget_query_type_data import WidgetQueryTypeData
+from ._widget_query_type_sent_transaction import WidgetQueryTypeSentTransaction
+from ._widget_query_type_sign_data import WidgetQueryTypeSignData
+from ._widget_query_wallet import WidgetQueryWallet
 from ._write_access_allowed import WriteAccessAllowed
 
 InlineQueryResult = _Union[
@@ -471,6 +475,12 @@ TransactionPartner = _Union[
     "TransactionPartnerTelegramAds",
     "TransactionPartnerAffiliateProgram",
     "TransactionPartnerChat",
+]
+
+WidgetQueryType = _Union[
+    "WidgetQueryTypeData",
+    "WidgetQueryTypeSignData",
+    "WidgetQueryTypeSentTransaction",
 ]
 
 ParseMode = _Literal["Markdown", "MarkdownV2", "HTML", "Disable"]
@@ -967,5 +977,10 @@ __all__ = [
     "WebAppInfo",
     "WebhookInfo",
     "Widget",
+    "WidgetQueryType",
+    "WidgetQueryTypeData",
+    "WidgetQueryTypeSentTransaction",
+    "WidgetQueryTypeSignData",
+    "WidgetQueryWallet",
     "WriteAccessAllowed",
 ]
