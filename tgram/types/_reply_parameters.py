@@ -1,6 +1,7 @@
 from typing import Optional, Union
 
 import tgram
+from tgram.utils import rich_text_parse
 
 from .type_ import Type_
 
@@ -29,6 +30,9 @@ class ReplyParameters(Type_):
     :param quote_entities: Optional. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode.
     :type quote_entities: :obj:`list` of :class:`MessageEntity`
 
+    :param quote_rich_texts: Optional. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation.
+    :type quote_rich_texts: :obj:`list` of :class:`tgram.types.RichText`
+
     :param quote_position: Optional. Position of the quote in the original message in UTF-16 code units
     :type quote_position: :obj:`int`
 
@@ -53,6 +57,7 @@ class ReplyParameters(Type_):
         quote: "str | None" = None,
         quote_parse_mode: "str | None" = None,
         quote_entities: list["tgram.types.MessageEntity"] | None = None,
+        quote_rich_texts: list["tgram.types.RichText"] | None = None,
         quote_position: "int | None" = None,
         checklist_task_id: "int | None" = None,
         poll_option_id: "str | None" = None,
@@ -67,6 +72,7 @@ class ReplyParameters(Type_):
         self.quote = quote
         self.quote_parse_mode = quote_parse_mode
         self.quote_entities = quote_entities
+        self.quote_rich_texts = quote_rich_texts
         self.quote_position = quote_position
         self.checklist_task_id = checklist_task_id
         self.poll_option_id = poll_option_id
@@ -90,6 +96,11 @@ class ReplyParameters(Type_):
                     for i in d.get("quote_entities")
                 ]
                 if d.get("quote_entities")
+                else None,
+                quote_rich_texts=[
+                    rich_text_parse(me=me, d=i) for i in d.get("quote_rich_texts")
+                ]
+                if d.get("quote_rich_texts")
                 else None,
                 quote_position=d.get("quote_position"),
                 checklist_task_id=d.get("checklist_task_id"),
