@@ -59,6 +59,9 @@ class BotFullInfo(Type_):
     :param allows_users_to_create_topics: True, if the bot allows users to create and delete topics in private chats
     :type allows_users_to_create_topics: :obj:`bool`
 
+    :param has_topic_sidebar: True, if topics in private chats with the bot are shown in a sidebar
+    :type has_topic_sidebar: :obj:`bool`
+
     :param can_manage_bots: True, if other bots can be created to be controlled by the bot
     :type can_manage_bots: :obj:`bool`
 
@@ -87,6 +90,7 @@ class BotFullInfo(Type_):
         has_main_web_app: "bool | None" = None,
         has_topics_enabled: "bool | None" = None,
         allows_users_to_create_topics: "bool | None" = None,
+        has_topic_sidebar: "bool | None" = None,
         can_manage_bots: "bool | None" = None,
         supports_join_request_queries: "bool | None" = None,
         me: "tgram.TgBot" = None,
@@ -108,6 +112,7 @@ class BotFullInfo(Type_):
         self.has_main_web_app = has_main_web_app
         self.has_topics_enabled = has_topics_enabled
         self.allows_users_to_create_topics = allows_users_to_create_topics
+        self.has_topic_sidebar = has_topic_sidebar
         self.can_manage_bots = can_manage_bots
         self.supports_join_request_queries = supports_join_request_queries
 
@@ -134,6 +139,7 @@ class BotFullInfo(Type_):
                 has_main_web_app=d.get("has_main_web_app"),
                 has_topics_enabled=d.get("has_topics_enabled"),
                 allows_users_to_create_topics=d.get("allows_users_to_create_topics"),
+                has_topic_sidebar=d.get("has_topic_sidebar"),
                 can_manage_bots=d.get("can_manage_bots"),
                 supports_join_request_queries=d.get("supports_join_request_queries"),
             )
