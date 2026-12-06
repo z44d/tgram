@@ -40,6 +40,10 @@ class BotFullInfo(Type_):
     :param supports_inline_queries: True, if the bot supports inline queries
     :type supports_inline_queries: :obj:`bool`
 
+    :param inline_query_placeholder: Optional. Placeholder for inline queries, which is shown in the input field
+        after the bot's username; omitted if the default placeholder is used
+    :type inline_query_placeholder: :obj:`str`
+
     :param can_connect_to_business: True, if the bot can be connected to a user account to manage it
     :type can_connect_to_business: :obj:`bool`
 
@@ -74,6 +78,7 @@ class BotFullInfo(Type_):
         can_read_all_group_messages: "bool | None" = None,
         supports_guest_queries: "bool | None" = None,
         supports_inline_queries: "bool | None" = None,
+        inline_query_placeholder: "str | None" = None,
         can_connect_to_business: "bool | None" = None,
         has_main_web_app: "bool | None" = None,
         has_topics_enabled: "bool | None" = None,
@@ -93,6 +98,7 @@ class BotFullInfo(Type_):
         self.can_read_all_group_messages = can_read_all_group_messages
         self.supports_guest_queries = supports_guest_queries
         self.supports_inline_queries = supports_inline_queries
+        self.inline_query_placeholder = inline_query_placeholder
         self.can_connect_to_business = can_connect_to_business
         self.has_main_web_app = has_main_web_app
         self.has_topics_enabled = has_topics_enabled
@@ -117,6 +123,7 @@ class BotFullInfo(Type_):
                 can_read_all_group_messages=d.get("can_read_all_group_messages"),
                 supports_guest_queries=d.get("supports_guest_queries"),
                 supports_inline_queries=d.get("supports_inline_queries"),
+                inline_query_placeholder=d.get("inline_query_placeholder"),
                 can_connect_to_business=d.get("can_connect_to_business"),
                 has_main_web_app=d.get("has_main_web_app"),
                 has_topics_enabled=d.get("has_topics_enabled"),
