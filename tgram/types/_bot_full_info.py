@@ -25,6 +25,9 @@ class BotFullInfo(Type_):
     :param username: Optional. Bot's username
     :type username: :obj:`str`
 
+    :param active_usernames: Optional. If non-empty, the list of all active usernames of the bot
+    :type active_usernames: :obj:`list` of :obj:`str`
+
     :param can_join_groups: True, if the bot can be added to groups
     :type can_join_groups: :obj:`bool`
 
@@ -66,6 +69,7 @@ class BotFullInfo(Type_):
         is_bot: "bool | None" = None,
         first_name: "str | None" = None,
         username: "str | None" = None,
+        active_usernames: list["str"] | None = None,
         can_join_groups: "bool | None" = None,
         can_read_all_group_messages: "bool | None" = None,
         supports_guest_queries: "bool | None" = None,
@@ -84,6 +88,7 @@ class BotFullInfo(Type_):
         self.is_bot = is_bot
         self.first_name = first_name
         self.username = username
+        self.active_usernames = active_usernames
         self.can_join_groups = can_join_groups
         self.can_read_all_group_messages = can_read_all_group_messages
         self.supports_guest_queries = supports_guest_queries
@@ -107,6 +112,7 @@ class BotFullInfo(Type_):
                 is_bot=d.get("is_bot"),
                 first_name=d.get("first_name"),
                 username=d.get("username"),
+                active_usernames=d.get("active_usernames"),
                 can_join_groups=d.get("can_join_groups"),
                 can_read_all_group_messages=d.get("can_read_all_group_messages"),
                 supports_guest_queries=d.get("supports_guest_queries"),
