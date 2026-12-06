@@ -24,6 +24,7 @@ from .bot.set_my_default_administrator_rights import SetMyDefaultAdministratorRi
 from .bot.set_my_description import SetMyDescription
 from .bot.set_my_name import SetMyName
 from .bot.set_my_profile_photo import SetMyProfilePhoto
+from .bot.set_my_settings import SetMySettings
 from .bot.set_my_short_description import SetMyShortDescription
 from .bot.set_webhook import SetWebhook
 from .chats.answer_chat_join_request_query import AnswerChatJoinRequestQuery
@@ -375,6 +376,7 @@ class TelegramBotMethods(
     SetManagedBotAccessSettings,
     SetMessageReaction,
     SetMyCommands,
+    SetMySettings,
     SetMyDefaultAdministratorRights,
     SetMyDescription,
     SetMyName,

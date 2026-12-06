@@ -506,6 +506,7 @@ WidgetQueryType = _Union[
 ]
 
 ParseMode = _Literal["Markdown", "MarkdownV2", "HTML", "Disable"]
+CallbackQueryMode = _Literal["default", "auto", "inline"]
 ChatType = _Literal["private", "group", "supergroup", "channel"]
 ChatMemberStatus = _Literal[
     "creator", "administrator", "member", "restricted", "left", "kicked"
@@ -639,6 +640,7 @@ __all__ = [
     "BusinessOpeningHoursInterval",
     "CallbackGame",
     "CallbackQuery",
+    "CallbackQueryMode",
     "Chat",
     "ChatAdministratorRights",
     "ChatBackground",
