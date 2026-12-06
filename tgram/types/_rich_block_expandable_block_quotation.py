@@ -14,8 +14,8 @@ class RichBlockExpandableBlockQuotation(Type_):
     :param type: Type of the rich block
     :type type: :obj:`str`
 
-    :param text: Rich text
-    :type text: :class:`tgram.types.RichText`
+    :param blocks: Content of the block
+    :type blocks: :obj:`list` of :class:`tgram.types.RichBlock`
 
     :param credit: Optional. Credit of the block
     :type credit: :class:`tgram.types.RichText`
@@ -27,14 +27,14 @@ class RichBlockExpandableBlockQuotation(Type_):
     def __init__(
         self,
         type: "str" = "expandable_blockquote",
-        text: "tgram.types.RichText" = None,
+        blocks: list["tgram.types.RichBlock"] | None = None,
         credit: "tgram.types.RichText" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
         super().__init__(me=me, json=json)
         self.type = type
-        self.text = text
+        self.blocks = blocks
         self.credit = credit
 
     @staticmethod
@@ -46,8 +46,8 @@ class RichBlockExpandableBlockQuotation(Type_):
                 me=me,
                 json=d,
                 type=d.get("type"),
-                text=tgram.utils.rich_text_parse(me, d.get("text"))
-                if d.get("text")
+                blocks=[tgram.utils.rich_block_parse(me, i) for i in d.get("blocks")]
+                if d.get("blocks")
                 else None,
                 credit=tgram.utils.rich_text_parse(me, d.get("credit"))
                 if d.get("credit")

@@ -9,14 +9,14 @@ class InputRichBlockExpandableBlockQuotation(Type_):
     def __init__(
         self,
         type: "str" = "expandable_blockquote",
-        text: "str | None" = None,
+        blocks: list["tgram.types.InputRichBlock"] | None = None,
         credit: "str | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
         super().__init__(me=me, json=json)
         self.type = type
-        self.text = text
+        self.blocks = blocks
         self.credit = credit
 
     @staticmethod
@@ -28,7 +28,11 @@ class InputRichBlockExpandableBlockQuotation(Type_):
                 me=me,
                 json=d,
                 type=d.get("type"),
-                text=d.get("text"),
+                blocks=[
+                    tgram.utils.input_rich_block_parse(me, i) for i in d.get("blocks")
+                ]
+                if d.get("blocks")
+                else None,
                 credit=d.get("credit"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
