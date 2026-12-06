@@ -43,6 +43,7 @@ from .chats.get_chat_administrators import GetChatAdministrators
 from .chats.get_chat_member import GetChatMember
 from .chats.get_chat_member_count import GetChatMemberCount
 from .chats.get_chat_menu_button import GetChatMenuButton
+from .chats.get_chat_share_theme_backdrops import GetChatShareThemeBackdrops
 from .chats.get_custom_emoji_stickers import GetCustomEmojiStickers
 from .chats.get_user_chat_boosts import GetUserChatBoosts
 from .chats.get_user_personal_chat_messages import GetUserPersonalChatMessages
@@ -288,6 +289,7 @@ class TelegramBotMethods(
     GetChatMember,
     GetChatMemberCount,
     GetChatMenuButton,
+    GetChatShareThemeBackdrops,
     GetCustomEmojiStickers,
     GetFile,
     GetFileUrl,

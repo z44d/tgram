@@ -68,6 +68,8 @@ from ._chat_owner_changed import ChatOwnerChanged
 from ._chat_owner_left import ChatOwnerLeft
 from ._chat_permissions import ChatPermissions
 from ._chat_photo import ChatPhoto
+from ._chat_share_theme_backdrop import ChatShareThemeBackdrop
+from ._chat_share_theme_backdrops import ChatShareThemeBackdrops
 from ._chat_share_theme_emoji import ChatShareThemeEmoji
 from ._chat_share_theme_unique_gift import ChatShareThemeUniqueGift
 from ._chat_shared import ChatShared
@@ -660,6 +662,8 @@ __all__ = [
     "ChatPermissions",
     "ChatPhoto",
     "ChatShareTheme",
+    "ChatShareThemeBackdrop",
+    "ChatShareThemeBackdrops",
     "ChatShareThemeEmoji",
     "ChatShareThemeUniqueGift",
     "ChatShared",
