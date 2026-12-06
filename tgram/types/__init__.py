@@ -244,6 +244,7 @@ from ._paid_media_preview import PaidMediaPreview
 from ._paid_media_purchased import PaidMediaPurchased
 from ._paid_media_video import PaidMediaVideo
 from ._paid_message_price_changed import PaidMessagePriceChanged
+from ._paid_messages_waived import PaidMessagesWaived
 from ._passport_data import PassportData
 from ._passport_element_error import PassportElementError
 from ._passport_element_error_data_field import PassportElementErrorDataField
@@ -853,6 +854,7 @@ __all__ = [
     "PaidMediaPurchased",
     "PaidMediaVideo",
     "PaidMessagePriceChanged",
+    "PaidMessagesWaived",
     "ParseMode",
     "PassportData",
     "PassportElementError",

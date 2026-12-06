@@ -282,6 +282,9 @@ class Message(Type_, bound.MessageB):
     :param managed_bot_created: Optional. Service message: a managed bot was created
     :type managed_bot_created: :class:`tgram.types.ManagedBotCreated`
 
+    :param paid_messages_waived: Optional. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
+    :type paid_messages_waived: :class:`tgram.types.PaidMessagesWaived`
+
     :param poll_option_added: Optional. Service message: a poll option was added
     :type poll_option_added: :class:`tgram.types.PollOptionAdded`
 
@@ -495,6 +498,7 @@ class Message(Type_, bound.MessageB):
         web_app_data: "tgram.types.WebAppData" = None,
         reply_markup: "tgram.types.InlineKeyboardMarkup" = None,
         managed_bot_created: "tgram.types.ManagedBotCreated" = None,
+        paid_messages_waived: "tgram.types.PaidMessagesWaived" = None,
         poll_option_added: "tgram.types.PollOptionAdded" = None,
         poll_option_deleted: "tgram.types.PollOptionDeleted" = None,
         reply_to_poll_option_id: "str | None" = None,
@@ -620,6 +624,7 @@ class Message(Type_, bound.MessageB):
         self.web_app_data = web_app_data
         self.reply_markup = reply_markup
         self.managed_bot_created = managed_bot_created
+        self.paid_messages_waived = paid_messages_waived
         self.poll_option_added = poll_option_added
         self.poll_option_deleted = poll_option_deleted
         self.reply_to_poll_option_id = reply_to_poll_option_id
@@ -873,6 +878,9 @@ class Message(Type_, bound.MessageB):
                 ),
                 managed_bot_created=tgram.types.ManagedBotCreated._parse(
                     me=me, d=d.get("managed_bot_created")
+                ),
+                paid_messages_waived=tgram.types.PaidMessagesWaived._parse(
+                    me=me, d=d.get("paid_messages_waived")
                 ),
                 poll_option_added=tgram.types.PollOptionAdded._parse(
                     me=me, d=d.get("poll_option_added")
