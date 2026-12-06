@@ -44,6 +44,21 @@ def widget_query_type_parse(
     )
 
 
+def chat_share_theme_parse(
+    d: dict | None = None, me: Optional["tgram.TgBot"] = None
+) -> Optional["tgram.types.ChatShareTheme"]:
+    if d is None:
+        return None
+
+    theme_type = d.get("type")
+
+    return (
+        tgram.types.ChatShareThemeEmoji._parse(me=me, d=d)
+        if theme_type == "emoji"
+        else tgram.types.ChatShareThemeUniqueGift._parse(me=me, d=d)
+    )
+
+
 def convert_input_media(
     x: list[
         Union[

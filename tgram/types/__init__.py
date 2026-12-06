@@ -68,6 +68,8 @@ from ._chat_owner_changed import ChatOwnerChanged
 from ._chat_owner_left import ChatOwnerLeft
 from ._chat_permissions import ChatPermissions
 from ._chat_photo import ChatPhoto
+from ._chat_share_theme_emoji import ChatShareThemeEmoji
+from ._chat_share_theme_unique_gift import ChatShareThemeUniqueGift
 from ._chat_shared import ChatShared
 from ._check_list import Checklist
 from ._check_list_task import ChecklistTask
@@ -416,6 +418,8 @@ from ._widget_query_type_sign_data import WidgetQueryTypeSignData
 from ._widget_query_wallet import WidgetQueryWallet
 from ._write_access_allowed import WriteAccessAllowed
 
+ChatShareTheme = _Union["ChatShareThemeEmoji", "ChatShareThemeUniqueGift"]
+
 InlineQueryResult = _Union[
     "InlineQueryResultCachedAudio",
     "InlineQueryResultCachedDocument",
@@ -651,6 +655,9 @@ __all__ = [
     "ChatOwnerLeft",
     "ChatPermissions",
     "ChatPhoto",
+    "ChatShareTheme",
+    "ChatShareThemeEmoji",
+    "ChatShareThemeUniqueGift",
     "ChatShared",
     "ChatType",
     "Checklist",

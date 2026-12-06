@@ -10,6 +10,7 @@ from .parse_mode import get_parse_mode
 from .parsers import String, html_unparse, markdown_unparse
 from .readable_time import ReadableTime, convert_timestamp
 from .types import (
+    chat_share_theme_parse,
     convert_input_media,
     convert_to_inline_keyboard_markup,
     input_rich_block_parse,
@@ -34,6 +35,7 @@ __all__ = [
     "Mention",
     "ReadableTime",
     "String",
+    "chat_share_theme_parse",
     "compose",
     "convert_input_media",
     "convert_timestamp",

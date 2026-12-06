@@ -176,6 +176,9 @@ class ChatFullInfo(Type_, bound.ChatB):
     :param ton_wallet_card: Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
     :type ton_wallet_card: :class:`tgram.types.TonWalletCard`
 
+    :param share_theme: Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
+    :type share_theme: :class:`tgram.types.ChatShareTheme`
+
     :return: Instance of the class
     :rtype: :class:`tgram.types.ChatFullInfo`
     """
@@ -236,6 +239,7 @@ class ChatFullInfo(Type_, bound.ChatB):
         unique_gift_colors: "tgram.types.UniqueGiftColors" = None,
         community: "tgram.types.Community" = None,
         ton_wallet_card: "tgram.types.TonWalletCard" = None,
+        share_theme: "tgram.types.ChatShareTheme" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -296,6 +300,7 @@ class ChatFullInfo(Type_, bound.ChatB):
         self.unique_gift_colors = unique_gift_colors
         self.community = community
         self.ton_wallet_card = ton_wallet_card
+        self.share_theme = share_theme
 
     @staticmethod
     def _parse(
@@ -391,6 +396,7 @@ class ChatFullInfo(Type_, bound.ChatB):
                 ton_wallet_card=tgram.types.TonWalletCard._parse(
                     me=me, d=d.get("ton_wallet_card")
                 ),
+                share_theme=utils.chat_share_theme_parse(d.get("share_theme"), me),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None
