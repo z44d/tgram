@@ -44,6 +44,9 @@ class BotFullInfo(Type_):
         after the bot's username; omitted if the default placeholder is used
     :type inline_query_placeholder: :obj:`str`
 
+    :param needs_inline_query_location: True, if the bot requests the location of the user with every inline query
+    :type needs_inline_query_location: :obj:`bool`
+
     :param can_connect_to_business: True, if the bot can be connected to a user account to manage it
     :type can_connect_to_business: :obj:`bool`
 
@@ -79,6 +82,7 @@ class BotFullInfo(Type_):
         supports_guest_queries: "bool | None" = None,
         supports_inline_queries: "bool | None" = None,
         inline_query_placeholder: "str | None" = None,
+        needs_inline_query_location: "bool | None" = None,
         can_connect_to_business: "bool | None" = None,
         has_main_web_app: "bool | None" = None,
         has_topics_enabled: "bool | None" = None,
@@ -99,6 +103,7 @@ class BotFullInfo(Type_):
         self.supports_guest_queries = supports_guest_queries
         self.supports_inline_queries = supports_inline_queries
         self.inline_query_placeholder = inline_query_placeholder
+        self.needs_inline_query_location = needs_inline_query_location
         self.can_connect_to_business = can_connect_to_business
         self.has_main_web_app = has_main_web_app
         self.has_topics_enabled = has_topics_enabled
@@ -124,6 +129,7 @@ class BotFullInfo(Type_):
                 supports_guest_queries=d.get("supports_guest_queries"),
                 supports_inline_queries=d.get("supports_inline_queries"),
                 inline_query_placeholder=d.get("inline_query_placeholder"),
+                needs_inline_query_location=d.get("needs_inline_query_location"),
                 can_connect_to_business=d.get("can_connect_to_business"),
                 has_main_web_app=d.get("has_main_web_app"),
                 has_topics_enabled=d.get("has_topics_enabled"),
