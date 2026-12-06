@@ -174,6 +174,8 @@ def rich_text_parse(
         if rich_text_type == "phone_number"
         else tgram.types.RichTextBankCardNumber._parse(me=me, d=d)
         if rich_text_type == "bank_card_number"
+        else tgram.types.RichTextTonAddress._parse(me=me, d=d)
+        if rich_text_type == "ton_address"
         else tgram.types.RichTextMention._parse(me=me, d=d)
         if rich_text_type == "mention"
         else tgram.types.RichTextHashtag._parse(me=me, d=d)

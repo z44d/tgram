@@ -336,6 +336,7 @@ from ._rich_text_strikethrough import RichTextStrikethrough
 from ._rich_text_subscript import RichTextSubscript
 from ._rich_text_superscript import RichTextSuperscript
 from ._rich_text_text_mention import RichTextTextMention
+from ._rich_text_ton_address import RichTextTonAddress
 from ._rich_text_underline import RichTextUnderline
 from ._rich_text_url import RichTextUrl
 from ._sent_guest_message import SentGuestMessage
@@ -586,6 +587,7 @@ RichText = _Union[
     "RichTextAnchorLink",
     "RichTextReference",
     "RichTextReferenceLink",
+    "RichTextTonAddress",
 ]
 
 StoryAreaType = _Union[
@@ -941,6 +943,7 @@ __all__ = [
     "RichTextSubscript",
     "RichTextSuperscript",
     "RichTextTextMention",
+    "RichTextTonAddress",
     "RichTextUnderline",
     "RichTextUrl",
     "SentGuestMessage",
