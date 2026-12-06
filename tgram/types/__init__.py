@@ -30,6 +30,7 @@ from ._bot_command_scope_chat_administrators import BotCommandScopeChatAdministr
 from ._bot_command_scope_chat_member import BotCommandScopeChatMember
 from ._bot_command_scope_default import BotCommandScopeDefault
 from ._bot_description import BotDescription
+from ._bot_full_info import BotFullInfo
 from ._bot_name import BotName
 from ._bot_short_description import BotShortDescription
 from ._bot_subscription_updated import BotSubscriptionUpdated
@@ -629,6 +630,7 @@ __all__ = [
     "BotCommandScopeChatMember",
     "BotCommandScopeDefault",
     "BotDescription",
+    "BotFullInfo",
     "BotName",
     "BotShortDescription",
     "BotSubscriptionUpdated",

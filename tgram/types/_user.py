@@ -38,39 +38,6 @@ class User(Type_, bound.UserB):
     :param added_to_attachment_menu: Optional. :obj:`bool`, if this user added the bot to the attachment menu
     :type added_to_attachment_menu: :obj:`bool`
 
-    :param can_join_groups: Optional. True, if the bot can be invited to groups. Returned only in getMe.
-    :type can_join_groups: :obj:`bool`
-
-    :param can_read_all_group_messages: Optional. True, if privacy mode is disabled for the bot. Returned only in
-        getMe.
-    :type can_read_all_group_messages: :obj:`bool`
-
-    :param supports_inline_queries: Optional. True, if the bot supports inline queries. Returned only in getMe.
-    :type supports_inline_queries: :obj:`bool`
-
-    :param can_connect_to_business: Optional. True, if the bot can be connected to a Telegram Business account to receive its messages. Returned only in getMe.
-    :type can_connect_to_business: :obj:`bool`
-
-    :param has_main_web_app: Optional. True, if the bot has a main Web App. Returned only in getMe.
-    :type has_main_web_app: :obj:`bool`
-
-    :param has_topics_enabled: Optional. True, if forum topic mode is enabled for the bot in private chats.
-    :type has_topics_enabled: :obj:`bool`
-
-    :param allows_users_to_create_topics: Optional. True, if the bot allows users to create and delete topics in private chats. Returned only in getMe.
-    :type allows_users_to_create_topics: :obj:`bool`
-
-    :param supports_guest_queries: Optional. True, if the bot supports guest queries from chats it is not a member of.
-        Returned only in getMe.
-    :type supports_guest_queries: :obj:`bool`
-
-    :param can_manage_bots: Optional. True, if the bot can manage bots. Returned only in getMe.
-    :type can_manage_bots: :obj:`bool`
-
-    :param supports_join_request_queries: Optional. True, if the bot supports join request queries. Returned only in
-        getMe.
-    :type supports_join_request_queries: :obj:`bool`
-
     :return: Instance of the class
     :rtype: :class:`tgram.types.User`
     """
@@ -85,16 +52,6 @@ class User(Type_, bound.UserB):
         language_code: "str | None" = None,
         is_premium: "bool | None" = None,
         added_to_attachment_menu: "bool | None" = None,
-        can_join_groups: "bool | None" = None,
-        can_read_all_group_messages: "bool | None" = None,
-        supports_inline_queries: "bool | None" = None,
-        can_connect_to_business: "bool | None" = None,
-        has_main_web_app: "bool | None" = None,
-        has_topics_enabled: "bool | None" = None,
-        allows_users_to_create_topics: "bool | None" = None,
-        supports_guest_queries: "bool | None" = None,
-        can_manage_bots: "bool | None" = None,
-        supports_join_request_queries: "bool | None" = None,
         me: "tgram.TgBot" = None,
         json: "dict | None" = None,
     ):
@@ -107,16 +64,6 @@ class User(Type_, bound.UserB):
         self.language_code = language_code
         self.is_premium = is_premium
         self.added_to_attachment_menu = added_to_attachment_menu
-        self.can_join_groups = can_join_groups
-        self.can_read_all_group_messages = can_read_all_group_messages
-        self.supports_inline_queries = supports_inline_queries
-        self.can_connect_to_business = can_connect_to_business
-        self.has_main_web_app = has_main_web_app
-        self.has_topics_enabled = has_topics_enabled
-        self.allows_users_to_create_topics = allows_users_to_create_topics
-        self.supports_guest_queries = supports_guest_queries
-        self.can_manage_bots = can_manage_bots
-        self.supports_join_request_queries = supports_join_request_queries
 
     @staticmethod
     def _parse(
@@ -134,16 +81,6 @@ class User(Type_, bound.UserB):
                 language_code=d.get("language_code"),
                 is_premium=d.get("is_premium"),
                 added_to_attachment_menu=d.get("added_to_attachment_menu"),
-                can_join_groups=d.get("can_join_groups"),
-                can_read_all_group_messages=d.get("can_read_all_group_messages"),
-                supports_inline_queries=d.get("supports_inline_queries"),
-                can_connect_to_business=d.get("can_connect_to_business"),
-                has_main_web_app=d.get("has_main_web_app"),
-                has_topics_enabled=d.get("has_topics_enabled"),
-                allows_users_to_create_topics=d.get("allows_users_to_create_topics"),
-                supports_guest_queries=d.get("supports_guest_queries"),
-                can_manage_bots=d.get("can_manage_bots"),
-                supports_join_request_queries=d.get("supports_join_request_queries"),
             )
             if d and (force or me and __class__.__name__ not in me._custom_types)
             else None

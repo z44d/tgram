@@ -96,7 +96,7 @@ class TgBot(TelegramBotMethods, Decorators, Dispatcher):
         self.fetch_outgoing_messages = fetch_outgoing_messages
 
         self.is_running: bool = None
-        self._me: tgram.types.User = None
+        self._me: tgram.types.BotFullInfo = None
 
         self._listen_handlers: list[tgram.types.Listener] = []
         self._custom_types: dict = {}
@@ -333,11 +333,11 @@ class TgBot(TelegramBotMethods, Decorators, Dispatcher):
         return True
 
     @property
-    def me(self) -> "tgram.types.User":
+    def me(self) -> "tgram.types.BotFullInfo":
         """
         Get the bot's user profile.
 
         Returns:
-            tgram.types.User: The bot's user profile.
+            tgram.types.BotFullInfo: The bot itself.
         """
         return self._me
