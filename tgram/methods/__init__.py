@@ -11,6 +11,7 @@ from .bot.get_my_description import GetMyDescription
 from .bot.get_my_name import GetMyName
 from .bot.get_my_short_description import GetMyShortDescription
 from .bot.get_my_stars_balance import GetMyStarBalance
+from .bot.get_unique_gift import GetUniqueGift
 from .bot.get_updates import GetUpdates
 from .bot.get_webhook_info import GetWebhookInfo
 from .bot.log_out import LogOut
@@ -305,6 +306,7 @@ class TelegramBotMethods(
     GetManagedBotToken,
     GetStarTransactions,
     GetStickerSet,
+    GetUniqueGift,
     GetUpdates,
     GetUserChatBoosts,
     GetUserPersonalChatMessages,
