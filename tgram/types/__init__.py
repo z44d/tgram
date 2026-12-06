@@ -517,6 +517,7 @@ MessageEntityType = _Literal[
     "url",
     "email",
     "phone_number",
+    "ton_address",
     "bold",
     "italic",
     "underline",
