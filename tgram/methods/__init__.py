@@ -163,6 +163,9 @@ from .other.set_user_emoji_status import SetUserEmojiStatus
 from .payments_and_business.approve_suggested_post import ApproveSuggestedPost
 from .payments_and_business.convert_gift_to_stars import ConvertGiftToStars
 from .payments_and_business.decline_suggested_post import DeclineSuggestedPost
+from .payments_and_business.delete_business_account_gift import (
+    DeleteBusinessAccountGift,
+)
 from .payments_and_business.delete_business_messages import DeleteBusinessMessages
 from .payments_and_business.delete_story import DeleteStory
 from .payments_and_business.edit_story import EditStory
@@ -261,6 +264,7 @@ class TelegramBotMethods(
     DemoteChatMember,
     DownloadFile,
     DeclineSuggestedPost,
+    DeleteBusinessAccountGift,
     EditChatInviteLink,
     EditChatSubscriptionInviteLink,
     EditForumTopic,
