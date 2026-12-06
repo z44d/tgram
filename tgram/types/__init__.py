@@ -87,6 +87,8 @@ from ._direct_message_price_changed import DirectMessagePriceChanged
 from ._direct_messages_topic import DirectMessagesTopic
 from ._disabled_button import DisabledButton
 from ._document import Document
+from ._emoji_type_custom_emoji import EmojiTypeCustomEmoji
+from ._emoji_type_emoji import EmojiTypeEmoji
 from ._encrypted_credentials import EncryptedCredentials
 from ._encrypted_passport_element import EncryptedPassportElement
 from ._ephemeral_message_parameters import EphemeralMessageParameters
@@ -420,6 +422,8 @@ from ._write_access_allowed import WriteAccessAllowed
 
 ChatShareTheme = _Union["ChatShareThemeEmoji", "ChatShareThemeUniqueGift"]
 
+EmojiType = _Union["EmojiTypeEmoji", "EmojiTypeCustomEmoji"]
+
 InlineQueryResult = _Union[
     "InlineQueryResultCachedAudio",
     "InlineQueryResultCachedDocument",
@@ -676,6 +680,9 @@ __all__ = [
     "DirectMessagesTopic",
     "DisabledButton",
     "Document",
+    "EmojiType",
+    "EmojiTypeCustomEmoji",
+    "EmojiTypeEmoji",
     "EncryptedCredentials",
     "EncryptedPassportElement",
     "EphemeralMessageParameters",
